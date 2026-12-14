@@ -229,3 +229,55 @@ input {
     color: #864b2e;
     font-size: 14px;
 }
+
+.input-group input.input-invalid {
+    border-color: #b94a48;
+    background: #fff8f7;
+}
+
+.input-group input.input-invalid:focus {
+    outline: 2px solid #b94a4820;
+    border-color: #b94a48;
+}
+
+.input-group .input-error {
+    color: #b94a48;
+}
+
+@media (max-width: 600px) {
+    .header {
+        padding: 20px 16px;
+    }
+
+    .header h1 {
+        font-size: 21px;
+    }
+
+    .container {
+        width: calc(100% - 32px);
+        margin: 24px auto;
+    }
+
+    .intro h2,
+    .results-header h2 {
+        font-size: 18px;
+    }
+
+    .results {
+        margin-top: 24px;
+    }
+
+    .results-table {
+        font-size: 13px;
+    }
+
+    .results-table th,
+    .results-table td {
+        padding: 12px;
+    }
+
+    .validation-message {
+        font-size: 13px;
+        line-height: 1.5;
+    }
+}

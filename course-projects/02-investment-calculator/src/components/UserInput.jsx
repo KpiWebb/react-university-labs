@@ -1,4 +1,10 @@
-export default function UserInput({ investment, onChange }) {
+import Input from './Input';
+
+export default function UserInput({
+    investment,
+    onChange,
+    errors,
+}) {
     function handleChange(event) {
         const { name, value } = event.target;
 
@@ -7,66 +13,59 @@ export default function UserInput({ investment, onChange }) {
 
     return (
         <section className="user-input">
-            <div className="input-group">
-                <label htmlFor="initial-investment">
-                    Initial investment ($)
-                </label>
-                <input
-                    id="initial-investment"
-                    name="initialInvestment"
-                    type="number"
-                    value={investment.initialInvestment}
-                    onChange={handleChange}
-                    min={0}
-                />
-                <small>The amount you start with.</small>
-            </div>
+            <Input
+                id="initial-investment"
+                name="initialInvestment"
+                label="Initial investment ($)"
+                description="The amount you start with."
+                type="number"
+                value={investment.initialInvestment}
+                onChange={handleChange}
+                error={errors.initialInvestment}
+                min={0}
+                step={0.01}
+            />
 
-            <div className="input-group">
-                <label htmlFor="annual-investment">
-                    Annual investment ($)
-                </label>
-                <input
-                    id="annual-investment"
-                    name="annualInvestment"
-                    type="number"
-                    value={investment.annualInvestment}
-                    onChange={handleChange}
-                    min={0}
-                />
-                <small>Your yearly contribution.</small>
-            </div>
+            <Input
+                id="annual-investment"
+                name="annualInvestment"
+                label="Annual investment ($)"
+                description="Your yearly contribution."
+                type="number"
+                value={investment.annualInvestment}
+                onChange={handleChange}
+                error={errors.annualInvestment}
+                min={0}
+                step={0.01}
+            />
 
-            <div className="input-group">
-                <label htmlFor="expected-return">
-                    Expected return (%)
-                </label>
-                <input
-                    id="expected-return"
-                    name="expectedReturn"
-                    type="number"
-                    value={investment.expectedReturn}
-                    onChange={handleChange}
-                    step={0.1}
-                />
-                <small>Estimated annual interest rate.</small>
-            </div>
+            <Input
+                id="expected-return"
+                name="expectedReturn"
+                label="Expected return (%)"
+                description="Estimated annual interest rate."
+                type="number"
+                value={investment.expectedReturn}
+                onChange={handleChange}
+                error={errors.expectedReturn}
+                min={-100}
+                max={100}
+                step={0.1}
+            />
 
-            <div className="input-group">
-                <label htmlFor="duration">
-                    Duration (years)
-                </label>
-                <input
-                    id="duration"
-                    name="duration"
-                    type="number"
-                    value={investment.duration}
-                    onChange={handleChange}
-                    min={1}
-                    step={1}
-                />
-                <small>Your investment period.</small>
-            </div>
+            <Input
+                id="duration"
+                name="duration"
+                label="Duration (years)"
+                description="Your investment period."
+                type="number"
+                value={investment.duration}
+                onChange={handleChange}
+                error={errors.duration}
+                min={1}
+                max={100}
+                step={1}
+            />
         </section>
     );
 }

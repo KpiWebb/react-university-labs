@@ -4,6 +4,8 @@ import Header from './components/Header';
 import UserInput from './components/UserInput';
 import Results from './components/Results';
 
+import { validateInvestment } from './utils/validation';
+
 export default function App() {
     const [investment, setInvestment] = useState({
         initialInvestment: 10000,
@@ -12,15 +14,8 @@ export default function App() {
         duration: 10,
     });
 
-    const isValid =
-        Object.values(investment).every(Number.isFinite) &&
-        investment.initialInvestment >= 0 &&
-        investment.annualInvestment >= 0 &&
-        investment.expectedReturn >= -100 &&
-        investment.expectedReturn <= 100 &&
-        Number.isInteger(investment.duration) &&
-        investment.duration >= 1 &&
-        investment.duration <= 100;
+    const errors = validateInvestment(investment);
+    const isValid = Object.keys(errors).length === 0;
 
     function handleInputChange(inputName, newValue) {
         setInvestment((prevInvestment) => ({
@@ -45,13 +40,18 @@ export default function App() {
                 <UserInput
                     investment={investment}
                     onChange={handleInputChange}
+                    errors={errors}
                 />
 
                 {isValid ? (
                     <Results investment={investment} />
                 ) : (
-                    <p className="validation-message">
-                        Please enter valid investment parameters.
+                    <p
+                        className="validation-message"
+                        role="status"
+                    >
+                        Correct the highlighted fields to view
+                        your investment projection.
                     </p>
                 )}
             </main>
