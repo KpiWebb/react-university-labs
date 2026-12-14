@@ -1,0 +1,20 @@
+# Exercise 12 — Dynamic List Content
+
+## Завдання
+Реалізувати динамічне відображення списку
+завдань на основі масиву DUMMY_TODOS
+з використанням компонента Todo.
+
+## Опрацьовані теми
+- Dynamic List Rendering
+- JavaScript Array map()
+- React Props
+- Key Attribute
+- Component Reusability
+- Props Destructuring
+
+## Результат
+Реалізовано перетворення масиву рядків
+на список JSX-елементів із передачею
+даних через props та використанням
+унікальних ключів для компонентів.
