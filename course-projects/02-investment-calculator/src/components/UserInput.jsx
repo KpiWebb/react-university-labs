@@ -1,4 +1,10 @@
-export default function UserInput() {
+export default function UserInput({ investment, onChange }) {
+    function handleChange(event) {
+        const { name, value } = event.target;
+
+        onChange(name, value === '' ? '' : Number(value));
+    }
+
     return (
         <section className="user-input">
             <div className="input-group">
@@ -7,8 +13,10 @@ export default function UserInput() {
                 </label>
                 <input
                     id="initial-investment"
+                    name="initialInvestment"
                     type="number"
-                    defaultValue={10000}
+                    value={investment.initialInvestment}
+                    onChange={handleChange}
                     min={0}
                 />
                 <small>The amount you start with.</small>
@@ -20,8 +28,10 @@ export default function UserInput() {
                 </label>
                 <input
                     id="annual-investment"
+                    name="annualInvestment"
                     type="number"
-                    defaultValue={1200}
+                    value={investment.annualInvestment}
+                    onChange={handleChange}
                     min={0}
                 />
                 <small>Your yearly contribution.</small>
@@ -33,8 +43,10 @@ export default function UserInput() {
                 </label>
                 <input
                     id="expected-return"
+                    name="expectedReturn"
                     type="number"
-                    defaultValue={6}
+                    value={investment.expectedReturn}
+                    onChange={handleChange}
                     step={0.1}
                 />
                 <small>Estimated annual interest rate.</small>
@@ -46,8 +58,10 @@ export default function UserInput() {
                 </label>
                 <input
                     id="duration"
+                    name="duration"
                     type="number"
-                    defaultValue={10}
+                    value={investment.duration}
+                    onChange={handleChange}
                     min={1}
                     step={1}
                 />

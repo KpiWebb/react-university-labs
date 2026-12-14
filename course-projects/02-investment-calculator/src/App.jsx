@@ -1,7 +1,23 @@
+import { useState } from 'react';
+
 import Header from './components/Header';
 import UserInput from './components/UserInput';
 
 export default function App() {
+    const [investment, setInvestment] = useState({
+        initialInvestment: 10000,
+        annualInvestment: 1200,
+        expectedReturn: 6,
+        duration: 10,
+    });
+
+    function handleInputChange(inputName, newValue) {
+        setInvestment((prevInvestment) => ({
+            ...prevInvestment,
+            [inputName]: newValue,
+        }));
+    }
+
     return (
         <>
             <Header />
@@ -15,7 +31,10 @@ export default function App() {
                     </p>
                 </section>
 
-                <UserInput />
+                <UserInput
+                    investment={investment}
+                    onChange={handleInputChange}
+                />
             </main>
         </>
     );
