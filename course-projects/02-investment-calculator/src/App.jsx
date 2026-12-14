@@ -2,6 +2,7 @@ import { useState } from 'react';
 
 import Header from './components/Header';
 import UserInput from './components/UserInput';
+import Results from './components/Results';
 
 export default function App() {
     const [investment, setInvestment] = useState({
@@ -10,6 +11,16 @@ export default function App() {
         expectedReturn: 6,
         duration: 10,
     });
+
+    const isValid =
+        Object.values(investment).every(Number.isFinite) &&
+        investment.initialInvestment >= 0 &&
+        investment.annualInvestment >= 0 &&
+        investment.expectedReturn >= -100 &&
+        investment.expectedReturn <= 100 &&
+        Number.isInteger(investment.duration) &&
+        investment.duration >= 1 &&
+        investment.duration <= 100;
 
     function handleInputChange(inputName, newValue) {
         setInvestment((prevInvestment) => ({
@@ -35,6 +46,14 @@ export default function App() {
                     investment={investment}
                     onChange={handleInputChange}
                 />
+
+                {isValid ? (
+                    <Results investment={investment} />
+                ) : (
+                    <p className="validation-message">
+                        Please enter valid investment parameters.
+                    </p>
+                )}
             </main>
         </>
     );
