@@ -77,3 +77,61 @@ input {
     font-size: 14px;
     line-height: 1.6;
 }
+
+.user-input {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    padding: 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.input-group label {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+}
+
+.input-group input {
+    width: 100%;
+    min-width: 0;
+    padding: 11px 12px;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    background: #fafbf9;
+    color: var(--text);
+    font-size: 16px;
+    font-variant-numeric: tabular-nums;
+    transition: border-color 150ms;
+}
+
+.input-group input:hover {
+    border-color: #a0ada3;
+}
+
+.input-group input:focus {
+    outline: 2px solid #253c3220;
+    border-color: var(--primary);
+}
+
+.input-group small {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+@media (max-width: 600px) {
+    .user-input {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 16px;
+    }
+}
