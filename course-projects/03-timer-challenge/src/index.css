@@ -41,8 +41,6 @@ button {
     margin: 48px auto;
 }
 
-/* Header */
-
 .header {
     padding-bottom: 28px;
     border-bottom: 1px solid var(--border);
@@ -88,8 +86,6 @@ button {
     line-height: 1.5;
 }
 
-/* Game section */
-
 .game-section {
     margin-top: 32px;
     min-height: 160px;
@@ -121,8 +117,6 @@ button {
     line-height: 1.5;
 }
 
-/* Footer */
-
 .footer {
     display: flex;
     align-items: center;
@@ -138,8 +132,6 @@ button {
     letter-spacing: 1px;
     color: var(--muted);
 }
-
-/* Responsive */
 
 @media (max-width: 600px) {
     .container {
@@ -157,5 +149,100 @@ button {
 
     .game-section {
         margin-top: 24px;
+    }
+}
+
+.player {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+
+    margin-top: 24px;
+    padding: 20px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+}
+
+.player-info {
+    min-width: 0;
+}
+
+.player-label {
+    display: block;
+    margin-bottom: 6px;
+
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: var(--muted);
+}
+
+.player-info h2 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.player-form {
+    display: flex;
+    gap: 8px;
+}
+
+.player-form input {
+    width: 180px;
+    min-width: 0;
+    padding: 10px 12px;
+
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+
+    color: var(--text);
+    font-size: 13px;
+}
+
+.player-form input:focus {
+    outline: 1px solid var(--accent);
+    border-color: var(--accent);
+}
+
+.player-form button {
+    padding: 10px 16px;
+
+    background: var(--text);
+    border: 1px solid var(--text);
+    border-radius: 2px;
+
+    color: var(--surface);
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+
+    transition: background 150ms;
+}
+
+.player-form button:hover {
+    background: #414640;
+}
+
+.player-form button:active {
+    transform: translateY(1px);
+}
+
+@media (max-width: 600px) {
+    .player {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 16px;
+        padding: 16px;
+    }
+
+    .player-form input {
+        flex: 1;
+        width: 100%;
     }
 }
