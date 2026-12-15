@@ -9,9 +9,9 @@ export default function TimerChallenge({
 }) {
     const timer = useRef(null);
     const startTime = useRef(null);
+    const dialog = useRef(null);
 
     const [isRunning, setIsRunning] = useState(false);
-    const [result, setResult] = useState(null);
 
     useEffect(() => {
         return () => {
@@ -24,7 +24,6 @@ export default function TimerChallenge({
             return;
         }
 
-        setResult(null);
         setIsRunning(true);
 
         startTime.current = performance.now();
@@ -34,7 +33,7 @@ export default function TimerChallenge({
 
             setIsRunning(false);
 
-            setResult({
+            dialog.current.open({
                 lost: true,
                 remainingTime: 0,
                 score: 0,
@@ -66,27 +65,20 @@ export default function TimerChallenge({
 
         setIsRunning(false);
 
-        setResult({
+        dialog.current.open({
             lost,
             remainingTime,
             score,
         });
     }
 
-    function handleCloseResult() {
-        setResult(null);
-    }
-
     return (
         <>
-            {result && (
-                <ResultModal
-                    result={result}
-                    targetTime={targetTime}
-                    title={title}
-                    onClose={handleCloseResult}
-                />
-            )}
+            <ResultModal
+                ref={dialog}
+                targetTime={targetTime}
+                title={title}
+            />
 
             <article
                 className={`challenge ${
