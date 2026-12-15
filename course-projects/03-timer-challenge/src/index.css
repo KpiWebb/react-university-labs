@@ -1,0 +1,161 @@
+:root {
+    font-family: Arial, Helvetica, sans-serif;
+
+    color: #252825;
+    background: #eeefed;
+
+    --background: #eeefed;
+    --surface: #f9faf8;
+    --text: #252825;
+    --muted: #737770;
+    --border: #b9bcb7;
+    --accent: #d47a36;
+    --mono: 'Courier New', monospace;
+
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.container {
+    width: min(800px, calc(100% - 40px));
+    margin: 48px auto;
+}
+
+/* Header */
+
+.header {
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--border);
+}
+
+.header-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    padding-bottom: 16px;
+    margin-bottom: 24px;
+
+    border-bottom: 1px solid var(--border);
+
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: var(--muted);
+}
+
+.status-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+}
+
+.header h1 {
+    margin: 0 0 12px;
+    font-size: 42px;
+    font-weight: 700;
+    letter-spacing: -1.5px;
+}
+
+.header p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+/* Game section */
+
+.game-section {
+    margin-top: 32px;
+    min-height: 160px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.section-heading h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.section-heading span {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.section-description {
+    margin: 10px 0 0;
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+/* Footer */
+
+.footer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    margin-top: 32px;
+    padding-top: 16px;
+
+    border-top: 1px solid var(--border);
+
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: var(--muted);
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+    .container {
+        width: calc(100% - 32px);
+        margin: 24px auto;
+    }
+
+    .header h1 {
+        font-size: 32px;
+    }
+
+    .header p {
+        font-size: 14px;
+    }
+
+    .game-section {
+        margin-top: 24px;
+    }
+}
