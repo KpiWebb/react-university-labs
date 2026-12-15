@@ -1,16 +1,72 @@
-# React + Vite
+# Investment Calculator
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Практичний проєкт курсу React — The Complete Guide.
 
-Currently, two official plugins are available:
+## Мета проєкту
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Створення інтерактивного калькулятора інвестицій для закріплення навичок роботи зі станом React, компонентами, формами та динамічним відображенням даних.
 
-## React Compiler
+## Функціональні можливості
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Введення початкової суми інвестицій.
+- Введення щорічних внесків.
+- Налаштування очікуваної річної дохідності.
+- Вибір тривалості інвестування.
+- Розрахунок складних відсотків.
+- Автоматичне оновлення таблиці результатів.
+- Валідація вхідних параметрів.
+- Форматування грошових значень.
+- Адаптивний інтерфейс.
 
-## Expanding the Oxlint configuration
+## Використані технології
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+- React
+- JavaScript
+- JSX
+- Vite
+- CSS
+- Intl.NumberFormat
+
+## Опрацьовані теми
+
+- Functional Components
+- Component Composition
+- Props
+- useState
+- Lifting State Up
+- Two-Way Binding
+- Controlled Components
+- Derived State
+- Conditional Rendering
+- List Rendering
+- Forwarding Props
+- Input Validation
+- Immutable State Updates
+
+## Особливості реалізації
+
+Математична логіка та валідація винесені в окремі модулі. Параметри інвестування зберігаються у стані головного компонента App.
+
+Результати розраховуються автоматично під час зміни вхідних параметрів без використання додаткового стану.
+
+Розрахунок передбачає постійну річну дохідність та внесення додаткових коштів наприкінці кожного року. Податки, комісії та інфляція не враховуються.
+
+## Запуск проєкту
+
+```bash
+npm install
+
+npm run dev
+```
+
+## Перевірка коду
+
+```bash
+npm run lint
+```
+
+## Збірка проєкту
+
+```bash
+npm run build
+```
