@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
+import ResultModal from './ResultModal';
+
 export default function TimerChallenge({
     title,
     targetTime,
@@ -71,67 +73,65 @@ export default function TimerChallenge({
         });
     }
 
+    function handleCloseResult() {
+        setResult(null);
+    }
+
     return (
-        <article
-            className={`challenge ${isRunning ? 'challenge-running' : ''}`}
-        >
-            <div className="challenge-header">
-                <span className="challenge-level">
-                    LEVEL {level}
-                </span>
-
-                <span
-                    className={`challenge-status ${
-                        isRunning ? 'status-running' : ''
-                    }`}
-                >
-                    {isRunning ? 'RUNNING' : 'IDLE'}
-                </span>
-            </div>
-
-            <h3>{title}</h3>
-
-            <div className="challenge-time">
-                {isRunning
-                    ? '--.--'
-                    : targetTime.toFixed(2).padStart(5, '0')}
-
-                <span>SEC</span>
-            </div>
-
-            <p className="challenge-description">
-                {isRunning
-                    ? 'Timer is running. Trust your instincts.'
-                    : 'Stop the timer before the time runs out.'}
-            </p>
-
-            <button
-                className="challenge-button"
-                onClick={isRunning ? handleStop : handleStart}
-            >
-                {isRunning
-                    ? 'Stop challenge'
-                    : 'Start challenge'}
-            </button>
-
+        <>
             {result && (
-                <div
-                    className={`challenge-result ${
-                        result.lost ? 'result-lost' : 'result-success'
-                    }`}
-                    role="status"
-                >
-                    <strong>
-                        {result.lost ? 'Time is up!' : 'Challenge completed'}
-                    </strong>
+                <ResultModal
+                    result={result}
+                    targetTime={targetTime}
+                    title={title}
+                    onClose={handleCloseResult}
+                />
+            )}
 
-                    <span>Score: {result.score} / 100</span>
+            <article
+                className={`challenge ${
+                    isRunning ? 'challenge-running' : ''
+                }`}
+            >
+                <div className="challenge-header">
+                    <span className="challenge-level">
+                        LEVEL {level}
+                    </span>
 
-                    <span>
-                        Time remaining: {result.remainingTime.toFixed(3)}s
+                    <span
+                        className={`challenge-status ${
+                            isRunning ? 'status-running' : ''
+                        }`}
+                    >
+                        {isRunning ? 'RUNNING' : 'IDLE'}
                     </span>
                 </div>
-            )}
-        </article>
+
+                <h3>{title}</h3>
+
+                <div className="challenge-time">
+                    {isRunning
+                        ? '--.--'
+                        : targetTime.toFixed(2).padStart(5, '0')}
+
+                    <span>SEC</span>
+                </div>
+
+                <p className="challenge-description">
+                    {isRunning
+                        ? 'Timer is running. Trust your instincts.'
+                        : 'Stop the timer before the time runs out.'}
+                </p>
+
+                <button
+                    className="challenge-button"
+                    onClick={isRunning ? handleStop : handleStart}
+                >
+                    {isRunning
+                        ? 'Stop challenge'
+                        : 'Start challenge'}
+                </button>
+            </article>
+        </>
     );
 }

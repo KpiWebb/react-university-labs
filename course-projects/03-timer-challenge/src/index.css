@@ -452,3 +452,163 @@ button {
         animation: none;
     }
 }
+
+.result-modal {
+    width: min(420px, calc(100% - 32px));
+    max-height: calc(100% - 32px);
+
+    padding: 0;
+    overflow-y: auto;
+
+    background: var(--surface);
+    color: var(--text);
+
+    border: 1px solid var(--border);
+    border-radius: 3px;
+
+    box-shadow: 0 12px 40px #00000020;
+}
+
+.result-modal::backdrop {
+    background: #25282599;
+    backdrop-filter: blur(2px);
+}
+
+.result-modal[open] {
+    animation: modal-appear 180ms ease-out;
+}
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    padding: 16px 20px;
+
+    background: var(--background);
+    border-bottom: 1px solid var(--border);
+
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    color: var(--muted);
+}
+
+.modal-content {
+    padding: 24px;
+}
+
+.modal-status {
+    margin: 0 0 10px;
+
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.modal-success {
+    color: #647b59;
+}
+
+.modal-lost {
+    color: #ad6555;
+}
+
+.modal-content h2 {
+    margin: 0 0 24px;
+    font-size: 24px;
+    letter-spacing: -0.5px;
+}
+
+.modal-score {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 24px 16px;
+    margin-bottom: 24px;
+
+    background: var(--background);
+    border: 1px solid var(--border);
+
+    font-family: var(--mono);
+}
+
+.score-value {
+    font-size: 64px;
+    font-weight: 700;
+    letter-spacing: -4px;
+}
+
+.score-max {
+    font-size: 20px;
+    color: var(--muted);
+}
+
+.modal-details {
+    display: flex;
+    flex-direction: column;
+}
+
+.modal-detail {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+
+    padding: 12px 0;
+
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+}
+
+.modal-detail span {
+    color: var(--muted);
+}
+
+.modal-detail strong {
+    font-family: var(--mono);
+    font-weight: 600;
+}
+
+.modal-actions {
+    padding: 0 24px 24px;
+}
+
+.modal-actions button {
+    width: 100%;
+    padding: 12px;
+
+    background: var(--text);
+    color: var(--surface);
+
+    border: 1px solid var(--text);
+    border-radius: 2px;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.modal-actions button:hover {
+    background: #414640;
+}
+
+@keyframes modal-appear {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .result-modal[open] {
+        animation: none;
+    }
+}
