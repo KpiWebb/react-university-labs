@@ -1,5 +1,5 @@
 import { forwardRef, useImperativeHandle, useRef, useState, useId } from 'react';
-import { createPortal } from 'react-dom';
+import { createPortal, flushSync } from 'react-dom';
 
 const ResultModal = forwardRef(function ResultModal(
     { targetTime, title },
@@ -12,12 +12,19 @@ const ResultModal = forwardRef(function ResultModal(
 
     useImperativeHandle(ref, () => ({
         open(challengeResult) {
-            setResult(challengeResult);
-            dialog.current.showModal();
+            flushSync(() => {
+                setResult(challengeResult);
+            });
+
+            if (!dialog.current.open) {
+                dialog.current.showModal();
+            }
         },
 
         close() {
-            dialog.current.close();
+            if (dialog.current.open) {
+                dialog.current.close();
+            }
         },
     }));
 

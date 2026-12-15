@@ -1,16 +1,90 @@
-# React + Vite
+# Timer Challenge
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Інтерактивний вебзастосунок для перевірки відчуття часу, розроблений у межах практичного опрацювання курсу React — The Complete Guide.
 
-Currently, two official plugins are available:
+## Мета проєкту
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Закріплення практичних навичок роботи з React Hooks, посиланнями на DOM-елементи, таймерами, модальними вікнами та імперативним керуванням компонентами.
 
-## React Compiler
+## Функціональні можливості
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Введення та зміна імені гравця.
+- Чотири рівні складності: Easy, Medium, Hard та Expert.
+- Незалежна робота ігрових таймерів.
+- Приховування часу під час проходження випробування.
+- Автоматичне завершення гри після закінчення часу.
+- Розрахунок результату за шкалою від 0 до 100 балів.
+- Відображення результатів у модальному вікні.
+- Можливість повторного проходження випробувань.
+- Адаптивний інтерфейс.
 
-## Expanding the Oxlint configuration
+## Рівні складності
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+| Рівень | Час |
+|---|---:|
+| Easy | 1 секунда |
+| Medium | 5 секунд |
+| Hard | 10 секунд |
+| Expert | 15 секунд |
+
+## Використані технології
+
+- React
+- JavaScript
+- Vite
+- HTML5
+- CSS3
+
+## Опрацьовані теми
+
+- Функціональні компоненти та Props.
+- Композиція компонентів.
+- React Hooks: useState, useRef, useEffect, useId.
+- Неконтрольовані компоненти форм.
+- Робота з DOM-елементами через Refs.
+- Передавання посилань за допомогою forwardRef.
+- Створення публічного API компонента через useImperativeHandle.
+- Використання React Portals.
+- Умовний рендеринг та динамічна стилізація.
+- Робота з setTimeout та clearTimeout.
+- Очищення побічних ефектів.
+- Використання нативного HTML-елемента dialog.
+
+## Особливості реалізації
+
+Кожен рівень складності представлений окремим екземпляром компонента TimerChallenge із власним станом та таймером.
+
+Для вимірювання часу використовується performance.now(). Ідентифікатор таймера та момент початку гри зберігаються за допомогою useRef.
+
+Результат гри відображається в компоненті ResultModal, який надає публічні методи open() та close(). Модальне вікно рендериться в окремому DOM-контейнері за допомогою React Portal.
+
+Інтерфейс та система оцінювання реалізовані як власна адаптація навчального проєкту.
+
+## Відомі обмеження
+
+Ім'я гравця та результати не зберігаються після перезавантаження сторінки. При одночасному завершенні кількох випробувань можливе відкриття кількох модальних вікон.
+
+## Запуск проєкту
+
+```bash
+npm install
+npm run dev
+```
+
+## Перевірка коду
+
+```bash
+npm run lint
+```
+
+## Збірка проєкту
+
+```bash
+npm run build
+```
+
+## Перегляд production-збірки
+
+```bash
+npm run preview
+```
