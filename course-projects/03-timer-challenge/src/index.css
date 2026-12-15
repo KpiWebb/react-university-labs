@@ -373,3 +373,82 @@ button {
         font-size: 42px;
     }
 }
+
+.challenge-running {
+    border-color: var(--accent);
+}
+
+.challenge-status.status-running {
+    color: var(--accent);
+}
+
+.challenge-status.status-running::before {
+    background: var(--accent);
+    animation: status-pulse 1s infinite;
+}
+
+.challenge-running .challenge-time {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: #f5eee6;
+}
+
+.challenge-running .challenge-button {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--text);
+}
+
+.challenge-running .challenge-button:hover {
+    background: #c96d29;
+}
+
+@keyframes status-pulse {
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.3;
+    }
+}
+
+.challenge-result {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    margin-top: 16px;
+    padding: 12px;
+
+    border-left: 3px solid;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.challenge-result strong {
+    font-size: 13px;
+}
+
+.challenge-result span {
+    font-family: var(--mono);
+}
+
+.result-success {
+    background: #e8eee5;
+    border-color: #647b59;
+    color: #43583a;
+}
+
+.result-lost {
+    background: #f2e5e1;
+    border-color: #ad6555;
+    color: #874b3d;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .challenge-status.status-running::before {
+        animation: none;
+    }
+}
